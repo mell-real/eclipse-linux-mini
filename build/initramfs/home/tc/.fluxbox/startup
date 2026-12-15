@@ -1,4 +1,0 @@
-#!/bin/sh
-xsetroot -solid "#20252d" &
-pcmanfm --desktop &
-exec fluxbox

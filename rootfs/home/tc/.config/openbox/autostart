@@ -1,5 +1,0 @@
-#!/bin/sh
-# Set a wallpaper after adding an image to /usr/local/share/backgrounds.
-if command -v feh >/dev/null 2>&1 && [ -f /usr/local/share/backgrounds/eclipse.png ]; then
-    feh --bg-fill /usr/local/share/backgrounds/eclipse.png &
-fi

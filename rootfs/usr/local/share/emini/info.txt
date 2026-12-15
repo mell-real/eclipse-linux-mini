@@ -1,3 +1,0 @@
-Eclipse Linux Mini 0.4
-Tiny Core Linux 16.2 Pure64
-Fluxbox Desktop

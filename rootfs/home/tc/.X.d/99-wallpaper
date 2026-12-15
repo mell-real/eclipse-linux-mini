@@ -1,3 +1,0 @@
-#!/bin/sh
-sleep 2
-feh --no-fehbg --bg-fill /opt/backgrounds/wallpaper.png
