@@ -1,0 +1,8 @@
+NAME="Eclipse Linux Mini"
+ID=eclipse
+ID_LIKE=tinycore
+PRETTY_NAME="Eclipse Linux Mini 0.3-dev"
+VERSION="0.3-dev"
+ARCH=x86_64
+BASE="TinyCorePure64 16.2"
+DESKTOP="Openbox"

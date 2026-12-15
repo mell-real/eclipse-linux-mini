@@ -1,0 +1,7 @@
+[begin] (EMini)
+[exec] (Terminal) {aterm}
+[exec] (File Manager) {pcmanfm}
+[separator]
+[restart] (Restart Fluxbox)
+[exit] (Log Out)
+[end]

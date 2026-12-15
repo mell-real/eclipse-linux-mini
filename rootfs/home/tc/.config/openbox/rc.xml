@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+  <keyboard>
+    <keybind key="W-Return">
+      <action name="Execute"><command>aterm</command></action>
+    </keybind>
+    <keybind key="W-e">
+      <action name="Execute"><command>pcmanfm</command></action>
+    </keybind>
+    <keybind key="W-d">
+      <action name="ShowDesktop"/>
+    </keybind>
+  </keyboard>
+  <desktops>
+    <number>2</number>
+    <names><name>Eclipse</name><name>Workspace 2</name></names>
+  </desktops>
+  <theme>
+    <name>Clearlooks</name>
+    <titleLayout>NLIMC</titleLayout>
+  </theme>
+</openbox_config>

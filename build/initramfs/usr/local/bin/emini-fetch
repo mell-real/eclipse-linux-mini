@@ -1,0 +1,40 @@
+#!/bin/sh
+
+LOGO="${LOGO:-/usr/local/share/emini/logo.txt}"
+
+echo
+if [ -f "$LOGO" ]; then
+    cat "$LOGO"
+else
+    echo "EMini logo not found"
+fi
+
+echo
+echo "  Eclipse Linux Mini 0.4"
+echo "  ----------------------"
+echo "  OS:           Eclipse Linux Mini"
+echo "  Version:      0.4"
+echo "  Base:         Tiny Core Linux"
+echo "  Kernel:       $(uname -r)"
+echo "  Architecture: $(uname -m)"
+echo "  User:         $(id -un)"
+echo "  Shell:        ${SHELL:-unknown}"
+
+if [ -r /proc/uptime ]; then
+    UPTIME=$(awk '{printf "%d", $1}' /proc/uptime)
+    echo "  Uptime:       $((UPTIME / 3600))h $(((UPTIME % 3600) / 60))m"
+fi
+
+if [ -d /usr/local/tce.installed ]; then
+    PACKAGES=$(ls /usr/local/tce.installed 2>/dev/null | wc -l)
+    echo "  Packages:     $PACKAGES"
+fi
+
+if pgrep -x fluxbox >/dev/null 2>&1; then
+    WM="Fluxbox"
+else
+    WM="Unknown"
+fi
+
+echo "  WM:           $WM"
+echo
