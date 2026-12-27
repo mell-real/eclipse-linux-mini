@@ -1,0 +1,8 @@
+# Temporary ISO build workspace
+/.build-work/
+
+# Generated TinyMikuCore images
+/dist/TinyMikuCore-*.iso
+
+# Build and test logs
+*.log
