@@ -15,6 +15,7 @@ rootfs/etc/os-release
 rootfs/etc/tinymikucore-release
 rootfs/usr/local/bin/tinymikucore-about
 rootfs/usr/local/bin/tinymikucore-pkg
+rootfs/usr/local/share/tinymikucore/logo.txt
 rootfs/home/tc/.xsession
 rootfs/home/tc/.fluxbox/menu
 config/onboot.lst
