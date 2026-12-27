@@ -1,68 +1,53 @@
-# Eclipse Linux Mini (EMini)
+# TinyMikuCore
 
-<badge>Development migrated</badge>
+**TinyMikuCore** is an independent, lightweight x86_64 Linux project based on **Tiny Core Linux 16.2 Pure64**.
 
-**Previous Version:** 0.4  
-**Previous Base:** Tiny Core Linux 16.2 Pure64  
-**Architecture:** x86_64  
-**Status:** Tiny Core edition discontinued
+This repository contains the experimental 0.4 Tiny Core-based edition. It uses the upstream Tiny Core kernel, initramfs components, extension system, and `tce-load` package manager, with project-specific configuration, desktop setup, branding, and build scripts.
 
-## ⚠️ Development Migration Notice
+TinyMikuCore is an independent project and is not affiliated with Eclipse Linux.
 
-**Eclipse Linux Mini is moving to Debian!**
+## Project status
 
-Development has moved to the [`debian-rewrite`](https://github.com/mell-real/eclipse-linux-mini/tree/debian-rewrite) branch.
+- **Version:** 0.4
+- **Codename:** Experimental
+- **Base:** Tiny Core Linux 16.2 Pure64
+- **Architecture:** x86_64
+- **Desktop/window manager:** Fluxbox (with Openbox configuration also included)
+- **Package management:** Tiny Core extensions (`.tcz`) through `tce-load`
+- **Installer:** No graphical installer is currently provided
+- **Status:** Experimental snapshot; not recommended as a production or daily-use operating system
 
-The previous Tiny Core Linux-based edition is no longer supported and will not receive further updates, bug fixes, or new features.
+## What is included
 
-All future development will take place in the `debian-rewrite` branch.
+The current `main` branch is the original 0.4 snapshot. Its system files still contain some of the previous Eclipse Linux Mini branding; the TinyMikuCore rebrand is being applied separately.
 
-## New Development Direction
+- Tiny Core Linux 16.2 Pure64 base and kernel
+- Fluxbox and Openbox configuration
+- Xorg-based graphical environment and selected extensions
+- PCManFM file manager, Aterm terminal, and Feh image viewer
+- Fastfetch configuration and project branding
+- Scripts for integrating the root filesystem and building a hybrid BIOS/UEFI ISO
 
-The new version of Eclipse Linux Mini is being rewritten using **Debian 13 Minimal** as its foundation.
+## Development
 
-### Planned Features
+The rebrand and related system-file updates are being prepared in the [`tinymikucore-rebrand`](https://github.com/mell-real/eclipse-linux-mini/tree/tinymikucore-rebrand) branch and [pull request #1](https://github.com/mell-real/eclipse-linux-mini/pull/1).
 
-- Debian 13 Minimal base
-- XFCE desktop environment
-- LXQt desktop environment
-- Fluxbox window manager
-- All three desktop environments in one ISO
-- Calamares graphical installer
-- GRUB bootloader (BIOS/UEFI)
-- Custom Eclipse Linux Mini branding
-- EFetch system information utility
-- EConfig system configuration utility
+The build scripts expect a Linux environment with the required Tiny Core source ISO and build dependencies already available. Review `scripts/install-build-deps.sh`, then run:
 
-## Previous Tiny Core Edition (0.4)
+```sh
+chmod +x scripts/*.sh
+./scripts/validate.sh
+./scripts/build-iso.sh
+```
 
-The discontinued version was based on Tiny Core Linux 16.2 Pure64 and included:
+Build output is not a substitute for testing. Any generated ISO should be tested in a virtual machine and on representative hardware before distribution. The ISO has not yet been rebuilt and boot-tested as part of this rebrand.
 
-- Tiny Core Linux kernel
-- Fluxbox desktop environment
-- Xorg graphics system
-- PCManFM file manager
-- Aterm terminal emulator
-- Feh image viewer
-- Native Tiny Core `tce-load` package manager
-- `.tcz` extension support
-- Custom EMini branding
+## Important upstream notices
 
-**This edition is archived and no longer maintained.**
+TinyMikuCore is built on Tiny Core Linux and includes upstream components and extensions. Their original copyright notices, licenses, and attribution must be preserved. Consult the license and documentation files included with the upstream components and extensions before modifying or redistributing them.
 
-## Branches
+This repository does not currently declare a single project-wide license for all original project files. Do not assume that every included component has the same license.
 
-| Branch | Description | Status |
-|---|---|---|
-| `main` | Original Tiny Core edition | Unsupported |
-| `debian-rewrite` | Debian-based rewrite | Active development |
+## Project independence
 
-## License
-
-The previous edition was based on Tiny Core Linux. Refer to the original project and individual component licenses for licensing information.
-
-The new Debian-based edition will follow the licensing requirements of Debian and its included software.
-
----
-
-**Eclipse Linux Mini — A new chapter begins.**
+TinyMikuCore is maintained independently. Its name, documentation, system identity, and project-specific helper tools are being separated from the former Eclipse Linux Mini project. The use of Tiny Core Linux as an upstream base is stated explicitly; TinyMikuCore does not claim to have created the upstream kernel, package manager, or base system.
