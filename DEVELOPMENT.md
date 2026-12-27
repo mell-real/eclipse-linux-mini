@@ -44,14 +44,15 @@ This document defines the development and release process for TinyMikuCore.
 - Keep generated ISO files and temporary extraction directories out of commits unless there is a specific, documented reason to version them.
 - Record failed tests honestly; do not silently convert an untested result into a success claim.
 
-## Initial audit notes
+## Initial audit and changes
 
-The first repository review found items to address before calling the build process reproducible:
+The initial repository review found several build-process issues. The working branch now contains these first corrections:
 
-- `scripts/install-build-deps.sh` currently uses Alpine's `apk` package manager only, while the README describes a generic Linux build environment.
-- `scripts/validate.sh` currently checks a short list of files and shell syntax, but does not check build-tool availability or whether the source ISO exists.
-- `build/extensions/` exists in the repository, but the current ISO build script preserves extensions from `build/source/cde/optional`; confirm which location is intended to be authoritative.
-- The build script rewrites the UEFI GRUB menu and edits the BIOS menu. Both boot paths need to be tested on the produced ISO.
-- The repository currently contains a base ISO. Document its exact upstream version and checksum so future builds can be reproduced and its provenance can be verified.
+- `scripts/install-build-deps.sh` supports Debian/Ubuntu, Fedora, Arch/Manjaro, and Alpine package managers instead of assuming Alpine only.
+- `scripts/validate.sh` checks required project files, build-tool availability, shell syntax, and the presence of a non-empty base ISO.
+- `scripts/build-iso.sh` now uses a dedicated `.build-work/` directory. It no longer deletes the tracked `build/source`, `build/initramfs`, `build/mbr`, or `build/extensions` directories during a build.
+- The build script now stages project extensions from `build/extensions/` into the extracted ISO and checks that every configured onboot extension is present.
+- BIOS and UEFI boot paths still require an actual build and VM testing.
+- The repository contains a base ISO, but its upstream provenance and checksum still need to be recorded and verified.
 
-These are audit findings, not claims that the current ISO has passed or failed boot testing.
+These changes have not yet been validated by a local ISO build. Do not treat the current branch as release-ready.
