@@ -1,4 +1,4 @@
-[begin] (EMini)
+[begin] (TinyMikuCore)
 [exec] (Terminal) {aterm}
 [exec] (File Manager) {pcmanfm}
 [separator]

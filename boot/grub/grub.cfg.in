@@ -3,13 +3,13 @@ set timeout=7
 set menu_color_normal=white/black
 set menu_color_highlight=black/light-gray
 
-menuentry "Eclipse Linux Mini" {
+menuentry "TinyMikuCore 0.4" {
     search --no-floppy --file --set=root @KERNEL@
     linux @KERNEL@ quiet cde
     initrd @INITRD@
 }
 
-menuentry "Eclipse Linux Mini (verbose)" {
+menuentry "TinyMikuCore 0.4 (verbose)" {
     search --no-floppy --file --set=root @KERNEL@
     linux @KERNEL@ cde
     initrd @INITRD@

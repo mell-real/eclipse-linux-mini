@@ -1,9 +1,9 @@
 #!/bin/sh
 set -eu
 
-echo "Checking EMini 0.4 source..."
+echo "Checking TinyMikuCore 0.4 source..."
 
-for f in README.md scripts/build-iso.sh scripts/install-build-deps.sh rootfs/etc/emini-release rootfs/usr/local/bin/emini-about rootfs/usr/local/bin/emini-pkg rootfs/home/tc/.xsession rootfs/home/tc/.fluxbox/menu; do
+for f in README.md scripts/build-iso.sh scripts/install-build-deps.sh rootfs/etc/tinymikucore-release rootfs/usr/local/bin/tinymikucore-about rootfs/usr/local/bin/tinymikucore-pkg rootfs/home/tc/.xsession rootfs/home/tc/.fluxbox/menu; do
     if [ ! -f "$f" ]; then
         echo "MISSING: $f"
         exit 1

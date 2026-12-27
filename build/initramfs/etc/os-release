@@ -1,8 +1,7 @@
-NAME="Eclipse Linux Mini"
-PRETTY_NAME="Eclipse Linux Mini 0.4"
-ID=emini
+NAME="TinyMikuCore"
+PRETTY_NAME="TinyMikuCore 0.4"
+ID=tinymikucore
 ID_LIKE=tinycore
 VERSION="0.4"
 VERSION_ID="0.4"
 VERSION_CODENAME="experimental"
-HOME_URL="https://github.com/mell-real/eclipse-linux-mini"

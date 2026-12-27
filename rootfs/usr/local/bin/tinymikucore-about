@@ -1,5 +1,5 @@
 #!/bin/sh
-echo "Eclipse Linux Mini 0.4"
+echo "TinyMikuCore 0.4"
 echo "Based on Tiny Core Linux 16.2 Pure64"
 echo "Desktop: Fluxbox"
 echo "Architecture: x86_64"
