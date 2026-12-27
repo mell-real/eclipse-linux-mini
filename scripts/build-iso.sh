@@ -7,9 +7,9 @@ SRC="$WORK/source"
 INIT="$WORK/initramfs"
 EXT="$WORK/extensions"
 MBR="$WORK/mbr"
-OUTPUT="$PWD/dist/EMini-0.4.iso"
+OUTPUT="$PWD/dist/TinyMikuCore-0.4.iso"
 
-echo "=== Building Eclipse Linux Mini 0.4 ==="
+echo "=== Building TinyMikuCore 0.4 ==="
 
 [ -f "$ISO" ] || { echo "ERROR: Original Tiny Core ISO missing"; exit 1; }
 [ -f rootfs/etc/os-release ] || { echo "ERROR: rootfs missing"; exit 1; }
@@ -40,16 +40,15 @@ cp -a "$EXT/." "$SRC/cde/optional/"
 gzip -dc "$SRC/boot/corepure64.gz" |
     (cd "$INIT" && cpio -idm --quiet)
 
-# Integrate EMini root filesystem
+# Integrate TinyMikuCore root filesystem
 cp -a rootfs/. "$INIT/"
 
-
 # Ensure logo and Fastfetch configuration
-mkdir -p "$INIT/usr/local/share/emini"
+mkdir -p "$INIT/usr/local/share/tinymikucore"
 mkdir -p "$INIT/home/tc/.config/fastfetch"
 
-cp rootfs/usr/local/share/emini/logo.txt \
-   "$INIT/usr/local/share/emini/logo.txt"
+cp rootfs/usr/local/share/tinymikucore/logo.txt \
+   "$INIT/usr/local/share/tinymikucore/logo.txt"
 
 if [ -f rootfs/home/tc/.config/fastfetch/config.jsonc ]; then
     cp rootfs/home/tc/.config/fastfetch/config.jsonc \
@@ -73,9 +72,9 @@ done < config/onboot.lst
 
 # Update BIOS menu
 sed -i \
-    -e 's/MENU TITLE TinyCorePure64/MENU TITLE Eclipse Linux Mini 0.4/' \
-    -e 's/MENU LABEL Boot TinyCorePure64$/MENU LABEL Boot Eclipse Linux Mini 0.4/' \
-    -e 's/MENU LABEL Boot TinyCorePure64 (on slow devices, waitusb=5)/MENU LABEL Boot Eclipse Linux Mini 0.4 (slow devices)/' \
+    -e 's/MENU TITLE TinyCorePure64/MENU TITLE TinyMikuCore 0.4/' \
+    -e 's/MENU LABEL Boot TinyCorePure64$/MENU LABEL Boot TinyMikuCore 0.4/' \
+    -e 's/MENU LABEL Boot TinyCorePure64 (on slow devices, waitusb=5)/MENU LABEL Boot TinyMikuCore 0.4 (slow devices)/' \
     "$SRC/boot/isolinux/isolinux.cfg"
 
 # Update UEFI menu
@@ -90,22 +89,22 @@ fi
 set default=0
 set timeout=7
 
-menuentry "Eclipse Linux Mini 0.4" {
+menuentry "TinyMikuCore 0.4" {
     linux /boot/vmlinuz64 loglevel=3 cde vga=791
     initrd /boot/corepure64.gz
 }
 
-menuentry "Eclipse Linux Mini 0.4 (slow devices)" {
+menuentry "TinyMikuCore 0.4 (slow devices)" {
     linux /boot/vmlinuz64 loglevel=3 cde waitusb=5 vga=791
     initrd /boot/corepure64.gz
 }
 
-menuentry "Eclipse Linux Mini 0.4 (Core)" {
+menuentry "TinyMikuCore 0.4 (Core)" {
     linux /boot/vmlinuz64 loglevel=3 vga=791
     initrd /boot/corepure64.gz
 }
 
-menuentry "Eclipse Linux Mini 0.4 (Core, slow devices)" {
+menuentry "TinyMikuCore 0.4 (Core, slow devices)" {
     linux /boot/vmlinuz64 loglevel=3 waitusb=5 vga=791
     initrd /boot/corepure64.gz
 }
@@ -116,7 +115,7 @@ mkdir -p "$(dirname "$OUTPUT")"
 
 xorriso -as mkisofs \
     -r -J -joliet-long \
-    -V "EMINI_04" \
+    -V "TINYMIKU_04" \
     -o "$OUTPUT" \
     -isohybrid-mbr "$MBR/mbr_code_isohybrid.img" \
     -c boot/isolinux/boot.cat \
@@ -127,5 +126,5 @@ xorriso -as mkisofs \
     -no-emul-boot \
     "$SRC"
 
-echo "=== EMini 0.4 ISO created ==="
+echo "=== TinyMikuCore 0.4 ISO created ==="
 echo "$OUTPUT"

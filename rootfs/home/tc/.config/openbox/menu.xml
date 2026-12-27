@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <openbox_menu xmlns="http://openbox.org/3.4/menu">
-  <menu id="root-menu" label="Eclipse Linux Mini">
+  <menu id="root-menu" label="TinyMikuCore">
     <item label="Terminal"><action name="Execute"><command>aterm</command></action></item>
     <item label="File Manager"><action name="Execute"><command>pcmanfm</command></action></item>
     <separator/>

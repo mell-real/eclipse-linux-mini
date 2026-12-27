@@ -1,4 +1,5 @@
-Eclipse Linux Mini 0.4
+TinyMikuCore 0.4
 Codename: Experimental
 Architecture: x86_64
 Base: Tiny Core Linux 16.2 Pure64
+Desktop: Fluxbox

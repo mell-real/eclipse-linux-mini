@@ -26,4 +26,4 @@ done < config/onboot.lst
     find . -print | cpio -o -H newc --quiet | gzip -9
 ) > "$SRC/boot/corepure64.gz"
 
-echo "EMini initramfs integrated."
+echo "TinyMikuCore initramfs integrated."
